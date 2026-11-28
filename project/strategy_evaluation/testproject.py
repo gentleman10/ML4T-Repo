@@ -1,5 +1,4 @@
 import datetime as dt
-import random
 
 import matplotlib
 
@@ -24,7 +23,6 @@ def study_group():
 def main():
     gtid = 904311589
     np.random.seed(gtid)
-    random.seed(gtid)
     symbol = "JPM"
     sv = 100000
     in_sd = dt.datetime(2008, 1, 1)

@@ -58,9 +58,9 @@ def run_experiment2(symbol="JPM", sv=100000, commission=0.0, impacts=None):
     ax1.grid(True, alpha=0.25)
 
     ax2.plot(df["impact"], df["cum_ret"] * 100.0, marker="s", color="darkgreen", linewidth=2)
-    ax2.set_title(f"Cumulative Return vs Market Impact ({symbol} In-Sample)")
+    ax2.set_title(f"Cumulative Return % vs Market Impact ({symbol} In-Sample)")
     ax2.set_xlabel("Market Impact")
-    ax2.set_ylabel("Cumulative Return")
+    ax2.set_ylabel("Cumulative Return %")
     ax2.grid(True, alpha=0.25)
 
     plt.tight_layout()

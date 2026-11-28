@@ -27,8 +27,7 @@ GT User ID: sdwivedi63
 GT ID: 904311589   		  	   		 		  		  		  		    	 		 		   		 		  
 """  		  	   		 		  		  		  		    	 		 		   		 		  
   		  	   		 		  		  		  		    	 		 		   		 		  
-import random as rand  		  	   		 		  		  		  		    	 		 		   		 		  
-  		  	   		 		  		  		  		    	 		 		   		 		  
+
 import numpy as np  		  	   		 		  		  		  		    	 		 		   		 		  
   		  	   		 		  		  		  		    	 		 		   		 		  
   		  	   		 		  		  		  		    	 		 		   		 		  

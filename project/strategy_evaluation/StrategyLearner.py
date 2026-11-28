@@ -28,8 +28,7 @@ GT ID: 904311589
 """  		  	   		 		  		  		  		    	 		 		   		 		  
   		  	   		 		  		  		  		    	 		 		   		 		  
 import datetime as dt  		  	   		 		  		  		  		    	 		 		   		 		  
-import random  		  	   		 		  		  		  		    	 		 		   		 		  
-  		  	   		 		  		  		  		    	 		 		   		 		  
+
 import numpy as np
 import pandas as pd
 import util as ut
@@ -71,9 +70,7 @@ class StrategyLearner(object):
 
         bbp = get_bbp(full_prices, window=20).reindex(trading_days).fillna(0.0).values
         rsi = get_rsi(full_prices, window=14).reindex(trading_days).fillna(0.0).values
-        macd_raw = get_macd_oscillator(full_prices)
-        scale = full_prices.rolling(window=50, min_periods=1).mean().replace(0.0, np.nan).ffill().bfill()
-        macd = (macd_raw / scale).replace([np.inf, -np.inf], 0.0).fillna(0.0).reindex(trading_days).fillna(0.0).values
+        macd = get_macd_oscillator(full_prices).reindex(trading_days).fillna(0.0).values
         prices = full_prices.reindex(trading_days).ffill().bfill().values
 
         return trading_days, prices, bbp, rsi, macd
@@ -127,7 +124,7 @@ class StrategyLearner(object):
             alpha=0.3,
             gamma=0.8,
             rar=0.5,
-            radr=0.985,
+            radr=0.999,
             dyna=0,
             verbose=self.verbose,
         )

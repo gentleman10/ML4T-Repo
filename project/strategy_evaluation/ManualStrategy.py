@@ -54,12 +54,9 @@ class ManualStrategy(object):
         rsi_full = get_rsi(full_prices, window=14)
         macd_full = get_macd_oscillator(full_prices)
 
-        price_scale = full_prices.rolling(window=50, min_periods=1).mean().replace(0.0, np.nan).ffill().bfill()
-        norm_macd_full = (macd_full / price_scale).fillna(0.0)
-
         bbp = bbp_full.reindex(trading_days).fillna(0.0)
         rsi = rsi_full.reindex(trading_days).fillna(0.0)
-        macd_sig = norm_macd_full.reindex(trading_days).fillna(0.0)
+        macd_sig = macd_full.reindex(trading_days).fillna(0.0)
 
         score = np.zeros(len(trading_days), dtype=float)
         score += np.where(bbp.values < 0.25, 1.0, np.where(bbp.values > 0.75, -1.0, 0.0))

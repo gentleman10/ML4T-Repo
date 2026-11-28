@@ -45,13 +45,15 @@ def get_rsi(prices, window=14):
     return scaled_rsi.replace([np.inf, -np.inf], 0.0).fillna(0.0)
 
 
-def get_macd_oscillator(prices, fast=12, slow=26, signal=9):
+def get_macd_oscillator(prices, fast=12, slow=26, signal=9, norm_window=50):
     ema_fast = prices.ewm(span=fast, adjust=False).mean()
     ema_slow = prices.ewm(span=slow, adjust=False).mean()
     macd_line = ema_fast - ema_slow
     signal_line = macd_line.ewm(span=signal, adjust=False).mean()
-    osc = macd_line - signal_line
-    return osc.replace([np.inf, -np.inf], 0.0).fillna(0.0)
+    osc = (macd_line - signal_line).replace([np.inf, -np.inf], 0.0).fillna(0.0)
+    price_scale = prices.rolling(window=norm_window, min_periods=1).mean().replace(0.0, np.nan).ffill().bfill()
+    norm_osc = osc/price_scale
+    return norm_osc.replace([np.inf, -np.inf], 0.0).fillna(0.0)
 
 
 def charts(symbol="JPM", sd=pd.Timestamp("2008-01-01"), ed=pd.Timestamp("2009-12-31")):
@@ -62,23 +64,30 @@ def charts(symbol="JPM", sd=pd.Timestamp("2008-01-01"), ed=pd.Timestamp("2009-12
     norm_price = prices / prices.iloc[0]
 
     series_specs = [
-        ("./images/bbp.png", get_bbp(prices), "Bollinger Band Percentage (window=20)", "blue", 1.0, -1.0),
-        ("./images/rsi.png", get_rsi(prices), "Relative Strength Index (window=14)", "purple", 0.5, -0.5),
-        ("./images/macd.png", get_macd_oscillator(prices), "MACD Oscillator (12, 26, 9)", "teal", 0.0, None),
+        ("./images/bbp.png", get_bbp(prices), "Bollinger Band Percentage (window=20)", "blue", 1.0, -1.0, False),
+        ("./images/rsi.png", get_rsi(prices), "Relative Strength Index (window=14)", "purple", 0.5, -0.5, False),
+        ("./images/macd.png", get_macd_oscillator(prices), "MACD Oscillator (12, 26, 9; SMA=50)", "teal", 0.0, None, True),
     ]
 
-    for filename, series, title, color, line1, line2 in series_specs:
-        plt.figure(figsize=(10, 6))
-        plt.plot(prices.index, norm_price, label="Normalized Price", color="black", alpha=0.5)
-        plt.plot(prices.index, series, label=title, color=color)
+    for filename, series, title, color, line1, line2, own_axis in series_specs:
+        fig, ax = plt.subplots(figsize=(10,6))
+        ax.plot(prices.index, norm_price, label='Normalized Price', color='black', alpha=0.5)
+        ind_ax = ax.twinx() if own_axis else ax
+        ind_ax.plot(prices.index, series, label=title, color=color)
         if line1 is not None:
-            plt.axhline(line1, color="red", linestyle="--", alpha=0.5)
+            ind_ax.axhline(line1, color="red", linestyle="--", alpha=0.5)
         if line2 is not None:
-            plt.axhline(line2, color="green", linestyle="--", alpha=0.5)
+            ind_ax.axhline(line2, color="green", linestyle="--", alpha=0.5)
         plt.title(f"{title} - {symbol}")
         plt.xlabel("Date")
-        plt.ylabel("Value")
-        plt.legend()
+        if own_axis:
+            ax.set_ylabel("Normalized Price")
+            ind_ax.set_ylabel("Indicator Price")
+            handles = ax.get_legend_handles_labels()[0] + ind_ax.get_legend_handles_labels()[0]
+            ax.legend(handles=handles)
+        else:
+            ax.set_ylabel("Value")
+            ax.legend()
         plt.tight_layout()
         plt.savefig(filename)
         plt.close()
