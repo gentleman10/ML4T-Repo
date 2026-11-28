@@ -1,0 +1,10 @@
+
+    Cumulative Return (JPM):0.012300
+    Cumulative Return (TOS):5.786100
+
+    Stdev Daily Returns (JPM):0.017004
+    Stdev Daily Returns (TOS):0.004548
+
+    Mean Daily Returns (JPM):0.000168
+    Mean Daily Returns (TOS):0.003817
+    
