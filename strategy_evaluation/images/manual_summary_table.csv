@@ -1,5 +1,0 @@
-Period,Strategy,Cumulative Return,Daily Return STDEV,Daily Return Mean
-In-Sample,Manual Strategy,0.027101,0.014723,0.000161
-In-Sample,Benchmark,0.012325,0.017041,0.000169
-Out-of-Sample,Manual Strategy,-0.073675,0.007771,-0.000122
-Out-of-Sample,Benchmark,-0.083579,0.008500,-0.000137
